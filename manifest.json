@@ -1,0 +1,1 @@
+{"name": "Lojas BR Mania RS", "short_name": "Lojas RS", "lang": "pt-BR", "start_url": "./", "display": "standalone", "background_color": "#ffffff", "theme_color": "#1e355f", "icons": [{"src": "icone.png", "sizes": "512x512", "type": "image/png"}]}
