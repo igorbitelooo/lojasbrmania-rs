@@ -83,9 +83,9 @@ precision highp float;in vec2 p;flat in vec3 f;uniform float r;out vec4 o;void m
         comuns(pf, vaoF); cheio('terra', '#fbfcfd', 1); cheio('cidade', '#6f8fc4', .1);
         comuns(pl, vaoL); linha('terra', [0], '#1e355f', 1.1); const f = (a, b) => Math.max(0, Math.min(1, (z - a) / (b - a)));   // de longe só as rodovias principais; o resto aparece aos poucos
         const perto = f(9, 10), medio = f(7.2, 8.4), menor = f(8.2, 9.4);
-        if (asfalto) { if (perto) for (const k in S) if (k[0] === 'v') { linha(k, [1], '#b3bfd1', .9, perto); linha(k, [0], '#8c9bb5', 1.2, perto); }
-          linha('est', [2, 3], '#a3b0c6', 1, menor); linha('est', [1], '#8795b0', 1.2, medio); linha('est', [0], '#566b93', 1.5 + .7 * f(7, 9)); }
-        else if (estr) { linha('est', [2, 3], '#e6eaf0', .9, perto); linha('est', [1], '#d9dfe8', 1.1, medio); linha('est', [0], '#c9d1dd', 1.3 + .4 * f(7, 9)); }
+        if (asfalto) { if (z > 11) for (const k in S) if (k[0] === 'v') { linha(k, [1], '#c9d2e0', .9, f(12.3, 13.6)); linha(k, [0], '#a3b0c6', 1, f(11, 12.5)); }
+          linha('est', [2, 3], '#a3b0c6', 1, menor); linha('est', [1], '#8795b0', 1.2, medio); linha('est', [0], '#566b93', 1.5 + .7 * f(7, 9) + f(12, 15)); }
+        else if (estr) { linha('est', [2, 3], '#e6eaf0', .9, perto); linha('est', [1], '#d9dfe8', 1.1, medio); linha('est', [0], '#c9d1dd', 1.3 + .4 * f(7, 9) + f(12, 15)); }
         linha('cidade', [0], '#8ea3c6', 1.1);
         if (rota) { linha('rota', [0], '#ffffff', 7, 1, 1); linha('rota', [0], rota, 4, 1, 1); }
         if (D && D.length) { comuns(pp, vaoP); db ||= buf(D); gl.bindBuffer(gl.ARRAY_BUFFER, db); gl.vertexAttribPointer(1, 2, gl.FLOAT, false, 20, 0); gl.vertexAttribPointer(2, 3, gl.FLOAT, false, 20, 8); gl.blendEquation(gl.FUNC_ADD); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, D.length / 5); }
