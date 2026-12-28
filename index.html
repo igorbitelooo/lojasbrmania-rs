@@ -129,7 +129,7 @@ const logos=Promise.race([Promise.all([...a.querySelectorAll("img")].map(i=>i.de
 Promise.all([vista,logos]).then(()=>{a.classList.add("v");return Promise.all([esp(3000),Promise.race([mapa,esp(8000)])])}).then(()=>{a.classList.add("s");setTimeout(()=>a.remove(),600)});return ok})();</script><div id="top"><div id="mk"><div id="sb"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.500"/><path d="M15 15l6 6"/></svg><input id="q" type="search" placeholder="Buscar loja, cidade ou código" aria-label="Buscar loja" autocomplete="off"><div id="res"></div></div><button id="ft" aria-label="Filtros e planilha" title="Filtros e planilha" aria-expanded="false" aria-controls="mn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h8M18 8h2M4 16h2M12 16h8"/><circle cx="15" cy="8" r="2.600"/><circle cx="9" cy="16" r="2.600"/></svg></button></div><div id="mn" hidden><div id="leg"></div><button id="xl" title="Baixar planilha" aria-label="Baixar planilha"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.500 10.500L12 15l4.500-4.500M4 20h16"/></svg><span>Baixar planilha</span></button></div></div>
 <div id="rc" hidden></div><div id="panel" hidden></div><div id="msg" role="status"></div>
 <nav id="dock"><button data-m="mapa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg>Mapa</button><button data-m="criar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M8.5 19H15a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h6.500"/></svg>Criar rota</button><button data-m="minhas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4.500L6 21z"/></svg>Minhas rotas<b id="bd" hidden></b></button><button data-m="nova"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.500s7-6.300 7-11.500a7 7 0 0 0-14 0c0 5.200 7 11.500 7 11.500zM12 7v6M9 10h6"/></svg>Nova loja</button></nav>
-<script src="leaflet.js"></script><script src="mapa.js?v=12"></script><script src="gl.js?v=12"></script>
+<script src="leaflet.js"></script><script src="mapa.js?v=13"></script><script src="gl.js?v=13"></script>
 <script>
 {
 const $=i=>document.getElementById(i),COR={1:'#2563eb',2:'#f59e0b',3:'#e11d48'};
@@ -144,7 +144,7 @@ const msg=(t,volta)=>{const m=$('msg');m.textContent=t;if(volta){const b=documen
 L.Map.include({_getNewPixelOrigin(c,z){return this.project(c,z)._subtract(this.getSize()._divideBy(2))._add(this._getMapPanePos())}});
 L.Marker.include({update(){if(this._icon&&this._map){if(gl&&this.options.icon.options.className==='bl'&&anda())return this;const p=this._map.latLngToLayerPoint(this._latlng);this._setPos(anda()?p:p.round())}return this}});
 const anda=()=>pronto&&(viaja||meta!==null);
-const map=L.map('map',{zoomControl:false,attributionControl:false,preferCanvas:true,minZoom:4,bounceAtZoomLimits:false,maxZoom:17,zoomSnap:0,zoomDelta:.75,zoomAnimation:false,doubleClickZoom:false,scrollWheelZoom:false});
+const map=L.map('map',{zoomControl:false,attributionControl:false,preferCanvas:true,minZoom:4,bounceAtZoomLimits:false,maxZoom:16,zoomSnap:0,zoomDelta:.75,zoomAnimation:false,doubleClickZoom:false,scrollWheelZoom:false});
 const RS=[[-33.98,-57.9],[-26.87,-49.45]];
 /* quanto dá para afastar além do estado inteiro na tela */
 const FOLGA=.18;
@@ -171,8 +171,8 @@ const posto=(c,n)=>L.divIcon({className:'',iconSize:[40,52],iconAnchor:[20,51],h
 const icon=(c,n,h)=>L.divIcon({className:n?'':'bl',iconSize:[14,14],html:`<div class="dot${n?' n':''}${h?' h':''}" style="--c:${c}">${n||''}</div>`});
 const reta=(a,b)=>{const r=Math.PI/180,x=Math.sin((b.lat-a.lat)*r/2)**2+Math.cos(a.lat*r)*Math.cos(b.lat*r)*Math.sin((b.lon-a.lon)*r/2)**2;return 12742*Math.asin(Math.sqrt(x))};
 const VEL=59;
-function malha(e){const n=e.n,P=[];for(let i=0;i<n.length;i+=2)P.push([n[i]/1e4,n[i+1]/1e4]);
- return{P,E:e.e.map(([a,b,k,t,z])=>{const l=[P[a]];let y=n[2*a],x=n[2*a+1];for(let i=0;i<z.length;i+=2){y+=z[i];x+=z[i+1];l.push([y/1e4,x/1e4])}l.push(P[b]);return{a,b,k:k/100,p:t>>2,c:t&3,l}})}}
+function malha(e){const n=e.n,P=[];for(let i=0;i<n.length;i+=2)P.push([n[i]/1e5,n[i+1]/1e5]);
+ return{P,E:e.e.map(([a,b,k,t,z])=>{const l=[P[a]];let y=n[2*a],x=n[2*a+1];for(let i=0;i<z.length;i+=2){y+=z[i];x+=z[i+1];l.push([y/1e5,x/1e5])}l.push(P[b]);return{a,b,k:k/100,p:t>>2,c:t&3,l}})}}
 /* p: 0 asfalto, 1 calçamento, 2 sem confirmação, 3 chão. Chão nunca entra na rota; sem confirmação só na falta de outro caminho. */
 function grafo({P,E}){const A=P.map(()=>[]);E.forEach((e,i)=>{if(e.p===3)return;const w=e.k*(e.p===2?20:e.p===1?8:1);A[e.a].push([e.b,w,i]);A[e.b].push([e.a,w,i])});
  const memo={},lm={},pts=P.map(([lat,lon])=>({lat,lon}));
@@ -213,7 +213,7 @@ map.on('zoomstart',()=>{if(pronto)viaja=true});map.on('move',()=>{if(pronto&&bas
 map.on('moveend',()=>{viaja=false;if(!base.length)return;rotulos();for(const g of[ml,lb,fk])g.eachLayer(m=>m.update&&m.update())});
 /* mapa de fundo: blocos desenhados pelo mapa.js em segundo plano */
 let wk=null,nb=0;const esp={};
-const motor=new Promise(ok=>{try{const w=new Worker('mapa.js?v=12'),t=setTimeout(()=>ok(null),1500);w.onerror=()=>{clearTimeout(t);ok(null)};w.onmessage=({data:d})=>{if('ok' in d){clearTimeout(t);return ok(d.ok?w:null)}const f=esp[d.id];delete esp[d.id];f?f(d.b):d.b.close()};w.postMessage({teste:1})}catch{ok(null)}});
+const motor=new Promise(ok=>{try{const w=new Worker('mapa.js?v=13'),t=setTimeout(()=>ok(null),1500);w.onerror=()=>{clearTimeout(t);ok(null)};w.onmessage=({data:d})=>{if('ok' in d){clearTimeout(t);return ok(d.ok?w:null)}const f=esp[d.id];delete esp[d.id];f?f(d.b):d.b.close()};w.postMessage({teste:1})}catch{ok(null)}});
 const poe=(nome,S)=>{if(gl)gl.linhas(nome,S);else if(wk)wk.postMessage({nome,S},S?[S.p.buffer,S.s.buffer,S.b.buffer,S.t.buffer]:[]);else Mapa.guarda(nome,S)};
 /* o mapa é uma imagem só, um pouco maior que a tela, redesenhada sem parar enquanto ele se mexe.
    Entre um desenho e outro a imagem é esticada, então o movimento nunca espera. */
@@ -248,7 +248,7 @@ async function fundo(){const z=6.5,a=map.project([-26.95,-57.8],z).floor(),b=map
 /* todas as vias: arquivos carregados só perto; ficam guardados os 10 últimos */
 const TL=new Map;
 async function vias(){if((!asf&&mode!=='nova')||map.getZoom()<(innerWidth<=760?9:10.5))return;const b=map.getBounds().pad(.15),v=new Set;for(let y=Math.floor((b.getSouth()-.1)*2);y<=Math.floor(b.getNorth()*2);y++)for(let x=Math.floor((b.getWest()-.1)*2);x<=Math.floor(b.getEast()*2);x++){const k=VI.c[-y+'_'+-x];if(k)v.add(k)}
- for(const k of v){if(TL.has(k)){TL.delete(k);TL.set(k,1);continue}TL.set(k,1);(wk?new Promise((ok,no)=>{const id=++nb;esp[id]=b=>b?ok(b):no();wk.postMessage({id,via:k})}):fetch('v/'+k+'.json?v=12').then(r=>r.json()).then(Mapa.via)).then(S=>{if(!TL.has(k))return;poe('v'+k,S);clearTimeout(vias.t);vias.t=setTimeout(()=>(asf||mode==='nova')&&vista.suja(),120)}).catch(()=>{TL.delete(k);msg('Não consegui carregar as vias daqui. Mexa no mapa para tentar de novo.')})}
+ for(const k of v){if(TL.has(k)){TL.delete(k);TL.set(k,1);continue}TL.set(k,1);(wk?new Promise((ok,no)=>{const id=++nb;esp[id]=b=>b?ok(b):no();wk.postMessage({id,via:k})}):fetch('v/'+k+'.json?v=13').then(r=>r.json()).then(Mapa.via)).then(S=>{if(!TL.has(k))return;poe('v'+k,S);clearTimeout(vias.t);vias.t=setTimeout(()=>(asf||mode==='nova')&&vista.suja(),120)}).catch(()=>{TL.delete(k);msg('Não consegui carregar as vias daqui. Mexa no mapa para tentar de novo.')})}
  for(const k of TL.keys()){if(TL.size<=10)break;if(!v.has(k)){TL.delete(k);poe('v'+k,null)}}}
 map.on('moveend',vias);
 let pint=null;const CA=[['Asfalto até a cidade','#e3f3e8','#15803d'],['Asfalto sem confirmação','#fdeec4','#a16207'],['Ainda sem asfalto completo','#f9cdbd','#c2410c']];
@@ -266,7 +266,7 @@ function draw(){if(ordem){ordem=ordem.filter(by);if(!ordem.length)ordem=null}for
  if(ordem)ponto('base',DEP.lat,DEP.lon,()=>({icon:icon('#0c1733','S',1),title:'Saída e chegada',zIndexOffset:500}),'s');
  for(const[k,v]of pts)if(!v.n){ml.removeLayer(v.m);pts.delete(k)}
  const sig=ordem?ordem.map(i=>[i,by(i).lat,by(i).lon,by(i).rota]).join('|'):'';if(sig!==rsig){rsig=sig;rl.clearLayers();rcor='';if(gl)gl.linhas('rota',null);
-  if(ordem){const p=[DEP,...show,DEP],c=COR[show[0].rota],T=[];for(let i=1;i<p.length;i++)T.push(cam(p[i-1],p[i]).l);if(gl){gl.linhas('rota',Mapa.prepara(T,T.map(()=>0)));rcor=c}else for(const l of T){L.polyline(l,{color:'#fff',weight:7}).addTo(rl);L.polyline(l,{color:c,weight:4}).addTo(rl)}}if(gl)vista.suja()}
+  if(ordem){const p=[DEP,...show,DEP],c=COR[show[0].rota],T=[];for(let i=1;i<p.length;i++)T.push(Mapa.curva(cam(p[i-1],p[i]).l));if(gl){gl.linhas('rota',Mapa.prepara(T,T.map(()=>0)));rcor=c}else for(const l of T){L.polyline(l,{color:'#fff',weight:7}).addTo(rl);L.polyline(l,{color:c,weight:4}).addTo(rl)}}if(gl)vista.suja()}
  const as=(asf||mode==='nova')+'|'+estr;if(as!==pint){if(pint!==null)vista.suja();pint=as}vias();
  $('leg').innerHTML=[1,2,3].map(r=>`<button data-r="${r}" aria-pressed="${!hide.includes(''+r)}" style="--c:${COR[r]}"><i></i>Rota ${r}<small>${(n=>n+(n==1?' loja':' lojas'))(all().filter(s=>s.rota==r).length)}</small></button>`).join('')+`<button data-e aria-pressed="${asf}"><i class="l"></i>Estradas asfaltadas</button>`+(junta().f.length?`<button data-fr>${ic(IC.lixo)}Lojas removidas (${junta().f.length})</button>`:'');$('ft').classList.toggle('on',asf||hide.length>0);
  $('bd').hidden=!rotas.length;$('bd').textContent=rotas.length;
@@ -373,12 +373,12 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
 $('q').oninput=e=>{const v=nf(e.target.value.trim());$('res').innerHTML=v?all().filter(s=>nf([s.nome,s.cidade,s.bairro,s.end,s.cod].join(' ')).includes(v)).slice(0,30).map(s=>row(s,'see',s.rota)).join('')||'<p class="mut" style="padding:0 14px">Nenhuma loja encontrada.</p>':''};
 map.on('click',e=>{if(mode!=='nova'||!$('n5'))return;$('n5').value=e.latlng.lat.toFixed(6)+', '+e.latlng.lng.toFixed(6);const c=onde(e.latlng);if(c&&!$('n2').value)$('n2').value=c;$('n5').oninput()});
 let onde=()=>'';
-Promise.all(['municipios.json','lojas.json','estradas.json','asfalto.json','vias.json','rodovias.json'].map(f=>fetch(f+'?v=12').then(r=>r.json()))).then(async([m,l,e,a,w,rd])=>{
+Promise.all(['municipios.json','lojas.json','estradas.json','asfalto.json','vias.json','rodovias.json'].map(f=>fetch(f+'?v=13').then(r=>r.json()))).then(async([m,l,e,a,w,rd])=>{
  /* cada divisa vem uma vez só no arquivo; as cidades são montadas a partir delas */
  const ar=m.a.map(z=>{let y=0,v=0;const o=[];for(let i=0;i<z.length;i+=2)o.push([(y+=z[i])/1e4,(v+=z[i+1])/1e4]);return o}),anel=q=>{const o=[];for(const i of q){const t=i<0?ar[~i].slice().reverse():ar[i];for(let k=o.length?1:0;k<t.length;k++)o.push(t[k])}return o},terra=m.u.map(anel);m=m.m.map(([n,q])=>[n,q.map(anel)]);
  const g=malha(e),mu=[];MN={};AS=a;VI=w;
  m.forEach(([n,r])=>{const b=L.latLngBounds(r.flat());MN[n]={r,getBounds:()=>b};mu.push([n,r,b])});
- wk=await motor;poe('terra',Mapa.prepara(terra,terra.map(()=>0)));poe('mun',Mapa.prepara(ar,ar.map(()=>0)));poe('est',Mapa.via(rd));if(gl){gl.area('terra',terra);let z=5;const f=()=>{gl.aquece(z);if(++z<13)setTimeout(f,30)};f()}else fundo();map.addLayer(vista);abre();pronto=true;
+ wk=await motor;poe('terra',Mapa.prepara(terra,terra.map(()=>0)));poe('mun',Mapa.prepara(ar,ar.map(()=>0)));poe('est',Mapa.via(rd,1));if(gl){gl.area('terra',terra);let z=5;const f=()=>{gl.aquece(z);if(++z<13)setTimeout(f,30)};f()}else fundo();map.addLayer(vista);abre();pronto=true;
  /* nome da cidade ao passar o mouse */
  onde=p=>mu.find(([,r,b])=>{if(!b.contains(p))return;let d=false;for(const q of r)for(let i=0,j=q.length-1;i<q.length;j=i++)if(q[i][0]>p.lat!==q[j][0]>p.lat&&p.lng<(q[j][1]-q[i][1])*(p.lat-q[i][0])/(q[j][0]-q[i][0])+q[i][1])d=!d;return d})?.[0]||'';
  if(matchMedia('(hover:hover)').matches){const tp=L.tooltip({direction:'top',offset:[0,-10]});let ag=0,ul=null,mv=false;const fora=()=>{tp.remove();contorno('')};

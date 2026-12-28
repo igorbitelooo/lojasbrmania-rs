@@ -59,9 +59,21 @@
     // só asfalto: tipo das vias = piso*2 + (rua ? 1 : 0); tipo das rodovias = piso*4 + classe. Piso 0 é asfalto.
     if (as) for (const k in sets) if (k[0] === 'v') { suave(f(12.3, 13.6), sets[k], [1], '#c9d2e0', .9); suave(f(11, 12.5), sets[k], [0], '#a3b0c6', 1); }
     const E = sets.est;
-    if (E && (as || estr)) { suave(as ? menor : perto, E, [2, 3], as ? '#a3b0c6' : '#e6eaf0', as ? 1 : .9); suave(medio, E, [1], as ? '#8795b0' : '#d9dfe8', as ? 1.2 : 1); linha(E, [0], as ? '#566b93' : '#c9d1dd', as ? 1.5 + .7 * f(7, 9) + f(12, 15) : 1.3 + .4 * f(7, 9) + f(12, 15)); }
+    if (E && (as || estr)) { suave(as ? menor : perto, E, [2, 3], as ? '#a3b0c6' : '#e6eaf0', as ? 1 : .9); suave(medio, E, [1], as ? '#8795b0' : '#d9dfe8', as ? 1.2 : 1); linha(E, [0], as ? '#566b93' : '#c9d1dd', as ? 1.5 + .7 * f(7, 9) + f(12, 15) + 1.5 * f(14.5, 16) : 1.3 + .4 * f(7, 9) + f(12, 15) + 1.5 * f(14.5, 16)); }
   };
-  const via = j => { const l = [], t = []; for (const q in j) for (const z of j[q]) { let y = z[0], x = z[1]; const o = [[y / 1e5, x / 1e5]]; for (let i = 2; i < z.length; i += 2) { y += z[i]; x += z[i + 1]; o.push([y / 1e5, x / 1e5]); } l.push(o); t.push(+q); } return prepara(l, t); };
+  // arredonda as quinas: cada dobra vira uma curva curta (no máximo 40 m para cada lado); [lat, lon] em graus
+  const curva = l => {
+    if (l.length < 3) return l; const o = [l[0]], C = .866;
+    for (let i = 1; i < l.length - 1; i++) {
+      const [a, b] = l[i - 1], [p, q] = l[i], [c, d] = l[i + 1], ux = (b - q) * C, uy = a - p, vx = (d - q) * C, vy = c - p, u = Math.hypot(ux, uy), v = Math.hypot(vx, vy);
+      const co = u && v ? -(ux * vx + uy * vy) / (u * v) : 1;
+      if (co > .997 || co < -.5) { o.push(l[i]); continue; }
+      const s = Math.min(.45, .00036 / u), t = Math.min(.45, .00036 / v), A = [p + (a - p) * s, q + (b - q) * s], B = [p + (c - p) * t, q + (d - q) * t], n = co > .97 ? 2 : co > .8 ? 4 : 6;
+      for (let k = 0; k <= n; k++) { const w = k / n, x = (1 - w) * (1 - w), y = 2 * w * (1 - w), z = w * w; o.push([x * A[0] + y * p + z * B[0], x * A[1] + y * q + z * B[1]]); }
+    }
+    o.push(l[l.length - 1]); return o;
+  };
+  const via = (j, lisa) => { const l = [], t = []; for (const q in j) for (const z of j[q]) { let y = z[0], x = z[1]; const o = [[y / 1e5, x / 1e5]]; for (let i = 2; i < z.length; i += 2) { y += z[i]; x += z[i + 1]; o.push([y / 1e5, x / 1e5]); } l.push(lisa ? curva(o) : o); t.push(+q); } return prepara(l, t); };
   const guarda = (nome, S) => { if (S) sets[nome] = S; else delete sets[nome]; };
   if (typeof document === 'undefined') {
     const fila = []; let ativo = false;
@@ -69,10 +81,10 @@
       const o = new OffscreenCanvas(Math.round(m.w * m.r), Math.round(m.h * m.r)); bloco(o.getContext('2d'), m); const b = o.transferToImageBitmap(); g.postMessage({ id: m.id, b }, [b]); setTimeout(roda); };
     g.onmessage = ({ data: m }) => {
       if (m.teste) { try { new OffscreenCanvas(1, 1).getContext('2d').fillRect(0, 0, 1, 1); g.postMessage({ ok: 1 }); } catch { g.postMessage({ ok: 0 }); } }
-      else if (m.via) fetch('v/' + m.via + '.json?v=12').then(r => r.json()).then(j => { const S = via(j); g.postMessage({ id: m.id, b: S }, [S.p.buffer, S.s.buffer, S.b.buffer, S.t.buffer]); }).catch(() => g.postMessage({ id: m.id, b: null }));
+      else if (m.via) fetch('v/' + m.via + '.json?v=13').then(r => r.json()).then(j => { const S = via(j); g.postMessage({ id: m.id, b: S }, [S.p.buffer, S.s.buffer, S.b.buffer, S.t.buffer]); }).catch(() => g.postMessage({ id: m.id, b: null }));
       else if (m.nome) guarda(m.nome, m.S);
       else if (m.cancela) { const i = fila.findIndex(f => f.id === m.cancela); if (i >= 0) fila.splice(i, 1); }
       else { fila.push(m); if (!ativo) { ativo = true; setTimeout(roda); } }
     };
-  } else g.Mapa = { prepara, via, leve, bloco, guarda };
+  } else g.Mapa = { prepara, via, curva, leve, bloco, guarda };
 })(self);
