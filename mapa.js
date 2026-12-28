@@ -50,15 +50,16 @@
     const e = 256 * 2 ** zq, z = Math.round(zq), q = { x0: x / e, y0: y / e, x1: (x + w) / e, y1: (y + h) / e, e };
     c.setTransform(r, 0, 0, r, 0, 0); c.lineJoin = c.lineCap = 'round';
     const linha = (S, t, cor, w, tr) => { if (S && traca(c, leve(S, e), t, q)) { c.strokeStyle = cor; c.lineWidth = w; c.setLineDash(tr || []); c.lineCap = tr || w < 1.3 ? 'butt' : 'round'; c.lineJoin = w < 1.3 ? 'bevel' : 'round'; c.stroke(); c.setLineDash([]); } };
-    const as = modo === 'asfalto';
+    const as = modo === 'asfalto', f = (a, b) => Math.max(0, Math.min(1, (zq - a) / (b - a)));   // de longe só as rodovias principais
+    const suave = (a, ...v) => { if (a > 0) { c.globalAlpha = a; linha(...v); c.globalAlpha = 1; } }, perto = f(9, 10), medio = f(7.2, 8.4), menor = f(8.2, 9.4);
     c.fillStyle = '#1e355f'; c.fillRect(0, 0, w, h);
     if (sets.terra && traca(c, leve(sets.terra, e / 8), [0], q)) { c.strokeStyle = 'rgba(12,23,51,.07)'; for (const l of [38, 28, 18, 9]) { c.lineWidth = l; c.stroke(); } }
     if (sets.terra && traca(c, leve(sets.terra, e), [0], q, 1)) { c.fillStyle = '#fbfcfd'; c.fill('evenodd'); }
-    c.lineJoin = 'bevel'; linha(sets.mun, [0], '#e2e6ed', .7); c.lineJoin = 'round';
+    
     // só asfalto: tipo das vias = piso*2 + (rua ? 1 : 0); tipo das rodovias = piso*4 + classe. Piso 0 é asfalto.
-    if (as && z >= 9) for (const k in sets) if (k[0] === 'v') { linha(sets[k], [1], '#b3bfd1', .9); linha(sets[k], [0], '#8c9bb5', 1.2); }
+    if (as) for (const k in sets) if (k[0] === 'v') { suave(perto, sets[k], [1], '#b3bfd1', .9); suave(perto, sets[k], [0], '#8c9bb5', 1.2); }
     const E = sets.est;
-    if (E && (as || estr)) { if (z >= 9 || as) linha(E, [2, 3], as ? '#7d8ca8' : '#e6eaf0', as ? 1.1 : .9); linha(E, [1], as ? '#5f7296' : '#dce1e9', as ? 1.6 : 1); linha(E, [0], as ? '#3b5079' : '#c3ccd8', as ? 2.5 : 1.6); }
+    if (E && (as || estr)) { suave(as ? menor : perto, E, [2, 3], as ? '#a3b0c6' : '#e6eaf0', as ? 1 : .9); suave(medio, E, [1], as ? '#8795b0' : '#d9dfe8', as ? 1.2 : 1); linha(E, [0], as ? '#566b93' : '#c9d1dd', as ? 1.5 + .7 * f(7, 9) : 1.3 + .4 * f(7, 9)); }
   };
   const via = j => { const l = [], t = []; for (const q in j) for (const z of j[q]) { let y = z[0], x = z[1]; const o = [[y / 1e4, x / 1e4]]; for (let i = 2; i < z.length; i += 2) { y += z[i]; x += z[i + 1]; o.push([y / 1e4, x / 1e4]); } l.push(o); t.push(+q); } return prepara(l, t); };
   const guarda = (nome, S) => { if (S) sets[nome] = S; else delete sets[nome]; };
