@@ -41,7 +41,7 @@ h3{font-size:15px;font-weight:700;margin:0;display:flex;align-items:center;gap:8
 label{display:block;font-size:14px;font-weight:600;margin:12px 0 5px}
 .row{display:flex;align-items:center;gap:11px;width:100%;min-height:52px;padding:7px 10px;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;font-size:15px}
 .box .row{padding:6px 0}.box .row:last-child{border:0}
-.row>span:not(.num){flex:1;overflow-wrap:anywhere}.row small{display:block;color:var(--mut);font-size:13px}
+.row>span:not(.num){flex:1;overflow-wrap:anywhere}.row small{display:block;color:#1f2a44;font-size:13.5px}
 .num{width:22px;height:22px;flex:none;border-radius:50%;background:var(--c);color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center}
 .num.o{background:#fff;color:var(--c);border:1.5px solid var(--c);font-size:15px;line-height:1}
 .ib{width:38px;height:42px;flex:none;border:0;border-radius:8px;background:#f1f4f8;font-size:12px}.ib:disabled{opacity:.3}
@@ -70,7 +70,7 @@ dl{display:grid;grid-template-columns:auto auto 1fr;margin:0;background:#f3f6fa;
 .tr{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:#eef1f6;border-radius:13px;padding:3px}.tr button{height:40px;border:0;border-radius:10px;background:none;font-weight:600;font-size:14px;color:#4a566e;transition:background .18s,color .18s}.tr button[aria-pressed=true]{background:var(--c);color:#fff;box-shadow:0 2px 6px #0003}
 .bs{position:relative;margin:12px 0 4px}.bs svg{position:absolute;left:13px;top:13px;width:20px;height:20px;color:#7b8698}.in{border:1.5px solid transparent;background:#f1f4f8;border-radius:13px;transition:background .15s,border-color .15s}.in:focus{outline:0;background:#fff;border-color:#2563eb}.bs .in{padding-left:42px}
 h4{margin:14px 2px 5px;font-size:14px;font-weight:600;color:#55627a}
-.ln{display:flex;align-items:center;gap:11px;width:100%;min-height:54px;border:0;border-radius:13px;background:#f6f8fb;padding:8px 10px 8px 13px;margin-bottom:6px;text-align:left;font-size:15px;font-weight:600;line-height:1.25;transition:background .15s}.ln:hover{background:#eaeff6}.ln>span{flex:1;overflow-wrap:anywhere}.ln small{display:block;margin-top:2px;font-size:13px;font-weight:500;color:#5b667a}
+.ln{display:flex;align-items:center;gap:11px;width:100%;min-height:54px;border:0;border-radius:13px;background:#f6f8fb;padding:8px 10px 8px 13px;margin-bottom:6px;text-align:left;font-size:15px;font-weight:600;line-height:1.25;transition:background .15s}.ln:hover{background:#eaeff6}.ln>span{flex:1;overflow-wrap:anywhere}.ln small{display:block;margin-top:2px;font-size:13.5px;font-weight:500;color:#1f2a44}.ln small.nl{color:#8a5200}
 .ln>i{flex:none;width:30px;height:30px;border-radius:10px;background:#fff;color:var(--c);display:grid;place-items:center;box-shadow:0 1px 3px #0c173326}.ln>i svg{width:17px;height:17px;stroke-width:2.5}
 .st{position:relative;margin:14px 0 4px}.st .ln{background:none;margin:0;padding:6px 4px;position:relative}.st .ln:not(:last-child)::before{content:"";position:absolute;left:15px;top:50%;height:100%;width:2px;background:var(--c);opacity:.3}.st .num{width:25px;height:25px;font-size:13px;position:relative}.st .ln>i{background:none;box-shadow:none;color:#7b8698}
 .lk{border:0;background:none;min-height:36px;padding:0 4px;color:#2563eb;font-weight:600;font-size:14px}
@@ -132,7 +132,7 @@ const logos=Promise.race([Promise.all([...a.querySelectorAll("img")].map(i=>i.de
 Promise.all([vista,logos]).then(()=>{a.classList.add("v");return Promise.all([esp(2500),Promise.race([mapa,esp(8000)])])}).then(()=>{a.classList.add("s");setTimeout(()=>a.remove(),600)});return ok})();</script><div id="top"><div id="mk"><div id="sb"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.500"/><path d="M15 15l6 6"/></svg><input id="q" type="search" placeholder="Buscar loja, cidade ou código" aria-label="Buscar loja" autocomplete="off"><div id="res"></div></div><button id="ft" aria-label="Filtros e planilha" title="Filtros e planilha" aria-expanded="false" aria-controls="mn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h8M18 8h2M4 16h2M12 16h8"/><circle cx="15" cy="8" r="2.600"/><circle cx="9" cy="16" r="2.600"/></svg></button></div><div id="mn" hidden><div id="leg"></div><button id="xl" title="Baixar planilha" aria-label="Baixar planilha"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.500 10.500L12 15l4.500-4.500M4 20h16"/></svg><span>Baixar planilha</span></button></div></div>
 <div id="rc" hidden></div><div id="panel" hidden></div><div id="msg" role="status"></div>
 <nav id="dock"><button data-m="mapa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg>Mapa</button><button data-m="criar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M8.5 19H15a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h6.500"/></svg>Criar rota</button><button data-m="minhas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4.500L6 21z"/></svg>Minhas rotas<b id="bd" hidden></b></button><button data-m="nova"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.500s7-6.300 7-11.500a7 7 0 0 0-14 0c0 5.200 7 11.500 7 11.500zM12 7v6M9 10h6"/></svg>Nova loja</button></nav>
-<script src="leaflet.js"></script><script src="mapa.js?v=16"></script><script src="gl.js?v=16"></script><script src="divide.js?v=16"></script>
+<script src="leaflet.js"></script><script src="mapa.js?v=17"></script><script src="gl.js?v=17"></script><script src="divide.js?v=17"></script>
 <script>
 {
 const $=i=>document.getElementById(i),COR={1:'#2563eb',2:'#f59e0b',3:'#e11d48'};
@@ -190,7 +190,16 @@ function grafo({P,E}){const A=P.map(()=>[]);E.forEach((e,i)=>{if(e.p===3)return;
   let km=f*1.3,c=0;const l=[[b.lat,b.lon]],n=[];let pe=null;while(u>=0){l.push(P[u]);const i=V[u];if(i<0)break;const e=E[i];if(pe&&pe.p===0&&pe.c===1&&e.p===0&&e.c===1)n.push([P[u],km]);pe=e;km+=e.k;if(e.p===2)c+=e.k;l.push(...(e.b===u?[...e.l].reverse():e.l));u=e.b===u?e.a:e.b}
   km+=reta(a,{lat:P[u][0],lon:P[u][1]})*1.3;l.push([a.lat,a.lon]);return{km,l:l.reverse(),c,s:f,n:n.map(([p,k])=>[p,km-k]).reverse()}};
  cam.custos=(a,bs)=>{const{D}=djk(liga(a));return bs.map(b=>{const d=reta(a,b);if(d<2)return d*1.35;let m=1e9;for(const[f,i]of liga(b))m=Math.min(m,D[i]+f*1.3);return m})};return cam}
-const cc={},cam=(a,b)=>cc[[a.lat,a.lon,b.lat,b.lon]]??=G(a,b),cache={},hav=(a,b)=>{const k=[a.lat,a.lon,b.lat,b.lon].join();return cache[k]??=cam(a,b).km+cam(a,b).c*19};
+/* lado da pista. LD: para cada loja, as vias que contam [tipo, tangente leste, norte, lado, minutos, lat, lon]
+   tipo 0: a rua da frente; tipo 1: rodovia duplicada por perto, que separa os dois lados */
+let LD={};
+const rumo=(l,fim)=>{const n=l.length,z=l[fim?n-1:0];let k=0,p=z;for(let i=1;i<n;i++){const q=l[fim?n-1-i:i];k+=reta({lat:p[0],lon:p[1]},{lat:q[0],lon:q[1]});p=q;if(k>.6)break}const c=Math.cos(z[0]*Math.PI/180),x=(p[1]-z[1])*c,y=p[0]-z[0],m=Math.hypot(x,y)||1;return fim?[-x/m,-y/m]:[x/m,y/m]};
+/* sentido em que o caminho anda na rodovia, no trecho mais perto da loja */
+const naVia=(l,e,fim)=>{const n=l.length,c=Math.cos(e[5]*Math.PI/180)*111.32;let k=0;for(let i=1;i<n&&k<9;i++){const a=l[fim?n-1-i:i-1],b=l[fim?n-i:i],ax=(a[1]-e[6])*c,ay=(a[0]-e[5])*111.32,dx=(b[1]-a[1])*c,dy=(b[0]-a[0])*111.32,m=Math.hypot(dx,dy);k+=m;if(m<.03)continue;const s=(dx*e[1]+dy*e[2])/m;if(Math.abs(s)<.85)continue;const t=Math.max(0,Math.min(1,-(ax*dx+ay*dy)/(m*m))),x=ax+t*dx,y=ay+t*dy,g=Math.abs(x*e[1]+y*e[2]);if(g<2.5&&Math.abs(x*e[2]-y*e[1])<.12+.1*g)return Math.sign(s)}return 0};
+const contra=(s,l,fim)=>{let m=0;for(const e of LD[s.id]||[]){let v;if(e[0])v=naVia(l,e,fim);else{const r=rumo(l,fim),c=r[0]*e[1]+r[1]*e[2];v=Math.abs(c)<.35?0:Math.sign(c)}if(v*e[3]>0)m+=e[4]}return m};
+/* minutos de retorno ao sair de a e ao chegar em b */
+const pista=(a,b)=>{const l=cam(a,b).l;return[contra(a,l,0),contra(b,l,1)]};
+const cc={},cam=(a,b)=>cc[[a.lat,a.lon,b.lat,b.lon]]??=G(a,b),cache={},hav=(a,b)=>{const k=[a.lat,a.lon,b.lat,b.lon].join();return cache[k]??=cam(a,b).km+cam(a,b).c*19+(LD[a.id]||LD[b.id]?pista(a,b).reduce((x,y)=>x+y):0)};
 const total=ids=>{const p=[DEP,...ids.map(by),DEP];let t=0;for(let i=1;i<p.length;i++)t+=hav(p[i-1],p[i]);return t},soma=ids=>{const p=[DEP,...ids.map(by),DEP];let k=0,c=0;for(let i=1;i<p.length;i++){const q=cam(p[i-1],p[i]);k+=q.km;c+=q.c}return{k,c,longe:ids.map(by).filter(s=>cam(DEP,s).s>3)}};
 function melhor(ids){let best=null,bt=1e9;
  for(const st of ids){let left=ids.filter(x=>x!==st),o=[st];
@@ -217,7 +226,7 @@ map.on('zoomstart',()=>{if(pronto)viaja=true});map.on('move',()=>{if(pronto&&bas
 map.on('moveend',()=>{viaja=false;if(!base.length)return;rotulos();for(const g of[ml,lb,fk])g.eachLayer(m=>m.update&&m.update())});
 /* mapa de fundo: blocos desenhados pelo mapa.js em segundo plano */
 let wk=null,nb=0;const esp={};
-const motor=new Promise(ok=>{try{const w=new Worker('mapa.js?v=16'),t=setTimeout(()=>ok(null),1500);w.onerror=()=>{clearTimeout(t);ok(null)};w.onmessage=({data:d})=>{if('ok' in d){clearTimeout(t);return ok(d.ok?w:null)}const f=esp[d.id];delete esp[d.id];f?f(d.b):d.b.close()};w.postMessage({teste:1})}catch{ok(null)}});
+const motor=new Promise(ok=>{try{const w=new Worker('mapa.js?v=17'),t=setTimeout(()=>ok(null),1500);w.onerror=()=>{clearTimeout(t);ok(null)};w.onmessage=({data:d})=>{if('ok' in d){clearTimeout(t);return ok(d.ok?w:null)}const f=esp[d.id];delete esp[d.id];f?f(d.b):d.b.close()};w.postMessage({teste:1})}catch{ok(null)}});
 const poe=(nome,S)=>{if(gl)gl.linhas(nome,S);else if(wk)wk.postMessage({nome,S},S?[S.p.buffer,S.s.buffer,S.b.buffer,S.t.buffer]:[]);else Mapa.guarda(nome,S)};
 /* o mapa é uma imagem só, um pouco maior que a tela, redesenhada sem parar enquanto ele se mexe.
    Entre um desenho e outro a imagem é esticada, então o movimento nunca espera. */
@@ -252,7 +261,7 @@ async function fundo(){const z=6.5,a=map.project([-26.95,-57.8],z).floor(),b=map
 /* todas as vias: arquivos carregados só perto; ficam guardados os 10 últimos */
 const TL=new Map;
 async function vias(){if((!asf&&mode!=='nova')||map.getZoom()<(innerWidth<=760?9:10.5))return;const b=map.getBounds().pad(.15),v=new Set;for(let y=Math.floor((b.getSouth()-.1)*2);y<=Math.floor(b.getNorth()*2);y++)for(let x=Math.floor((b.getWest()-.1)*2);x<=Math.floor(b.getEast()*2);x++){const k=VI.c[-y+'_'+-x];if(k)v.add(k)}
- for(const k of v){if(TL.has(k)){TL.delete(k);TL.set(k,1);continue}TL.set(k,1);(wk?new Promise((ok,no)=>{const id=++nb;esp[id]=b=>b?ok(b):no();wk.postMessage({id,via:k})}):fetch('v/'+k+'.json?v=16').then(r=>r.json()).then(Mapa.via)).then(S=>{if(!TL.has(k))return;poe('v'+k,S);clearTimeout(vias.t);vias.t=setTimeout(()=>(asf||mode==='nova')&&vista.suja(),120)}).catch(()=>{TL.delete(k);msg('Não consegui carregar as vias daqui. Mexa no mapa para tentar de novo.')})}
+ for(const k of v){if(TL.has(k)){TL.delete(k);TL.set(k,1);continue}TL.set(k,1);(wk?new Promise((ok,no)=>{const id=++nb;esp[id]=b=>b?ok(b):no();wk.postMessage({id,via:k})}):fetch('v/'+k+'.json?v=17').then(r=>r.json()).then(Mapa.via)).then(S=>{if(!TL.has(k))return;poe('v'+k,S);clearTimeout(vias.t);vias.t=setTimeout(()=>(asf||mode==='nova')&&vista.suja(),120)}).catch(()=>{TL.delete(k);msg('Não consegui carregar as vias daqui. Mexa no mapa para tentar de novo.')})}
  for(const k of TL.keys()){if(TL.size<=10)break;if(!v.has(k)){TL.delete(k);poe('v'+k,null)}}}
 map.on('moveend',vias);
 let pint=null;const CA=[['Asfalto até a cidade','#e3f3e8','#15803d'],['Asfalto sem confirmação','#fdeec4','#a16207'],['Ainda sem asfalto completo','#f9cdbd','#c2410c']];
@@ -322,7 +331,7 @@ function minhas(){const L2=rotas.map(r=>[r,r.ids.filter(by)]).filter(x=>x[1].len
  P(`${hd('Minhas rotas',L2.length?L2.length+(L2.length==1?' rota guardada':' rotas guardadas'):'','salva')}<div class="bd">${L2.map(([r,v])=>`<article style="--c:${deV(r)||COR[r.rota]||'#64748b'}"><button data-open="${esc(r.id)}"><span class="tg${deV(r)?'':' r'+esc(r.rota)}">${esc(r.nome||'Rota '+r.rota)}</span>${r.em?`<time>${new Date(r.em).toLocaleDateString('pt-BR',{day:'numeric',month:'long'})}</time>`:''}<b>${esc(e([...new Set(v.map(i=>by(i).cidade))]))}</b>${med(v,r.h)}</button><button class="ap" data-del="${esc(r.id)}" aria-label="Apagar rota" title="Apagar rota">${ic(IC.lixo)}</button><button class="ra" data-edr="${esc(r.id)}">${ic(IC.edit)}Adicionar ou remover lojas</button></article>`).join('')||`<div class="vz">${ic(IC.rota)}<p>As rotas que tu calcular ficam guardadas aqui.</p><button class="go" data-m="criar">Criar rota</button></div>`}</div>${L2.length?`<footer><button class="go" data-m="criar">${ic(IC.mais)}Nova rota</button></footer>`:''}`,'minhas')}
 /* dividir uma lista de lojas em viagens de tempo parecido */
 const CV=['#2563eb','#ea580c','#15803d','#9333ea','#be123c'],hm=h=>{const m=Math.round(h*12)*5;return m<60?m+' min':Math.floor(m/60)+'h'+(m%60?String(m%60).padStart(2,'0'):'')};
-let dv={t:ls('lista')||'',mais:[],ids:[],n:+ls('nv')||2,h:+ls('hl')||30,g:null,ab:-1};
+let dv={t:ls('lista')||'',mais:[],ids:[],n:Math.min(3,+ls('nv')||2),h:+ls('hl')||30,g:null,ab:-1};
 const horas=g=>soma(g).k/VEL+dv.h/60*g.length,opc=(a,v,l,f)=>`<div class="tr" role="group">${l.map(x=>`<button data-${a}="${x}" aria-pressed="${x===v}" style="--c:#0c1733">${f(x)}</button>`).join('')}</div>`;
 const le=()=>{const r=Divide.lista(dv.t,all(),nf,nm);dv.ids=[...new Set([...r.ids,...dv.mais.filter(by)])];r.duv=r.duv.filter(d=>!d.ids.some(i=>dv.mais.includes(i)));return r};
 const achou=()=>{const r=le(),k=dv.ids.length,ap=dv.ids.map(by).filter(s=>!s.exato);$('ach').innerHTML=(k?`<p class="pt ok">${ic(IC.ok)}<span>${k} loja${k>1?'s encontradas':' encontrada'}</span></p>`:'')
@@ -331,10 +340,10 @@ const achou=()=>{const r=le(),k=dv.ids.length,ap=dv.ids.map(by).filter(s=>!s.exa
  +(ap.length?`<p class="mut nx">Localização aproximada: ${esc(ap.map(s=>nm(s)+' ('+s.cidade+')').join('; '))}</p>`:'');
  const b=$('dvai');b.disabled=k<2;b.innerHTML=ic(IC.div)+(k<2?'Cole ao menos 2 lojas':`Dividir em ${Math.min(dv.n,k)} rotas`)};
 function dividir(){if(dv.g){dv.g=dv.g.map(g=>g.filter(by)).filter(g=>g.length);if(!dv.g.length)dv.g=null}if(dv.g)return viagens();
- P(`${hd('Dividir em rotas','Cole a lista e escolha quantas rotas','div')}<div class="bd"><label for="dl">Lojas, uma por linha</label><textarea id="dl" class="in" rows="5" placeholder="Código ZBRM, nome ou cidade&#10;300355&#10;Pampeano Café&#10;Candiota">${esc(dv.t)}</textarea><div id="ach" aria-live="polite"></div><label>Quantas rotas</label>${opc('dn',dv.n,[2,3,4,5],x=>x)}<label>Tempo parado em cada loja</label>${opc('dh',dv.h,[15,30,45,60],x=>x<60?x+' min':'1 hora')}</div><footer><button class="go" id="dvai"></button></footer>`,'dividir');achou();
+ P(`${hd('Dividir em rotas','Cole a lista e escolha quantas rotas','div')}<div class="bd"><label for="dl">Lojas, uma por linha</label><textarea id="dl" class="in" rows="5" placeholder="Código ZBRM, nome ou cidade&#10;300355&#10;Pampeano Café&#10;Candiota">${esc(dv.t)}</textarea><div id="ach" aria-live="polite"></div><label>Quantas rotas</label>${opc('dn',dv.n,[2,3],x=>x)}<label>Tempo parado em cada loja</label>${opc('dh',dv.h,[15,30,45,60],x=>x<60?x+' min':'1 hora')}</div><footer><button class="go" id="dvai"></button></footer>`,'dividir');achou();
  $('dl').oninput=e=>{dv.t=e.target.value;dv.mais=[];ls('lista',dv.t);clearTimeout(dividir.t);dividir.t=setTimeout(()=>{if($('ach')){achou();draw()}},250)};
  $('dvai').onclick=async()=>{le();const b=$('dvai'),S=[DEP,...dv.ids.map(by)],D=[];b.disabled=true;
-  for(let i=0;i<S.length;i++){b.textContent=`Calculando ${i+1} de ${S.length}`;await new Promise(r=>setTimeout(r));if(!b.isConnected)return;D.push(G.custos(S[i],S))}
+  for(let i=0;i<S.length;i++){b.textContent=`Calculando ${i+1} de ${S.length}`;await new Promise(r=>setTimeout(r));if(!b.isConnected)return;D.push(S.map((x,j)=>i===j?0:hav(S[i],x)))}
   b.textContent='Equilibrando as rotas';await new Promise(r=>setTimeout(r,30));if(!b.isConnected)return;
   dv.g=Divide.divide(D,dv.n,dv.h/60,VEL).map(r=>r.map(i=>S[i].id));dv.ab=-1;viagens();draw();verTudo()}}
 const verTudo=()=>cabe([DEP,...dv.g.flat().map(by)].map(s=>[s.lat,s.lon]),innerWidth<=760?{paddingTopLeft:[24,90],paddingBottomRight:[24,PN.offsetHeight+100],maxZoom:12}:{paddingTopLeft:[40,110],paddingBottomRight:[430,100],maxZoom:12});
@@ -415,7 +424,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
 $('q').oninput=e=>{const v=nf(e.target.value.trim());$('res').innerHTML=v?all().filter(s=>nf([s.nome,s.cidade,s.bairro,s.end,s.cod].join(' ')).includes(v)).slice(0,30).map(s=>row(s,'see',s.rota)).join('')||'<p class="mut" style="padding:0 14px">Nenhuma loja encontrada.</p>':''};
 map.on('click',e=>{if(mode!=='nova'||!$('n5'))return;$('n5').value=e.latlng.lat.toFixed(6)+', '+e.latlng.lng.toFixed(6);const c=onde(e.latlng);if(c&&!$('n2').value)$('n2').value=c;$('n5').oninput()});
 let onde=()=>'';
-Promise.all(['municipios.json','lojas.json','estradas.json','asfalto.json','vias.json','rodovias.json'].map(f=>fetch(f+'?v=16').then(r=>r.json()))).then(async([m,l,e,a,w,rd])=>{
+Promise.all(['municipios.json','lojas.json','estradas.json','asfalto.json','vias.json','rodovias.json','lados.json'].map(f=>fetch(f+'?v=17').then(r=>r.json()))).then(async([m,l,e,a,w,rd,ld])=>{
  /* cada divisa vem uma vez só no arquivo; as cidades são montadas a partir delas */
  const ar=m.a.map(z=>{let y=0,v=0;const o=[];for(let i=0;i<z.length;i+=2)o.push([(y+=z[i])/1e4,(v+=z[i+1])/1e4]);return o}),anel=q=>{const o=[];for(const i of q){const t=i<0?ar[~i].slice().reverse():ar[i];for(let k=o.length?1:0;k<t.length;k++)o.push(t[k])}return o},terra=m.u.map(anel);m=m.m.map(([n,q])=>[n,q.map(anel)]);
  const g=malha(e),mu=[];MN={};AS=a;VI=w;
@@ -429,7 +438,7 @@ Promise.all(['municipios.json','lojas.json','estradas.json','asfalto.json','vias
    const t=k?.getAttribute('aria-label')?.split(' – '),h=t?.[1]?MN[t[0]]?t[0]:onde(ul.latlng):onde(ul.latlng);if(!h)return fora();
    contorno(h);tp.setLatLng(ul.latlng).setContent(t?.[1]?`${esc(t[0])}<br><span style="font-weight:500;opacity:.8">${esc(t.slice(1).join(' – '))}</span>`:esc(h)).addTo(map)};
   map.on('mousemove',ev=>{ul=ev;ag||=requestAnimationFrame(ver)})}
- G=grafo(g);base=l;go('mapa');chega_();setTimeout(()=>cam(DEP,base[0]),600)}).catch(()=>msg('Não consegui carregar o mapa. Recarregue a página.'));
+ G=grafo(g);base=l;LD=ld;go('mapa');chega_();setTimeout(()=>cam(DEP,base[0]),600)}).catch(()=>msg('Não consegui carregar o mapa. Recarregue a página.'));
 
 }
 </script>
