@@ -134,7 +134,7 @@ const logos=Promise.race([Promise.all([...a.querySelectorAll("img")].map(i=>i.de
 Promise.all([vista,logos]).then(()=>{a.classList.add("v");return Promise.all([esp(2500),Promise.race([mapa,esp(8000)])])}).then(()=>{a.classList.add("s");setTimeout(()=>a.remove(),600)});return ok})();</script><div id="top"><div id="mk"><div id="sb"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.500"/><path d="M15 15l6 6"/></svg><input id="q" type="search" placeholder="Buscar loja, cidade ou código" aria-label="Buscar loja" autocomplete="off"><div id="res"></div></div><button id="ft" aria-label="Filtros e planilha" title="Filtros e planilha" aria-expanded="false" aria-controls="mn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h8M18 8h2M4 16h2M12 16h8"/><circle cx="15" cy="8" r="2.600"/><circle cx="9" cy="16" r="2.600"/></svg></button></div><div id="mn" hidden><div id="leg"></div><button id="xl" title="Baixar planilha" aria-label="Baixar planilha"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.500 10.500L12 15l4.500-4.500M4 20h16"/></svg><span>Baixar planilha</span></button></div></div>
 <div id="rc" hidden></div><div id="panel" hidden></div><div id="msg" role="status"></div>
 <nav id="dock"><button data-m="mapa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg>Mapa</button><button data-m="criar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M8.5 19H15a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h6.500"/></svg>Criar rota</button><button data-m="minhas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4.500L6 21z"/></svg>Minhas rotas<b id="bd" hidden></b></button><button data-m="nova"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.500s7-6.300 7-11.500a7 7 0 0 0-14 0c0 5.200 7 11.500 7 11.500zM12 7v6M9 10h6"/></svg>Nova loja</button></nav>
-<script src="leaflet.js"></script><script src="mapa.js?v=25"></script><script src="gl.js?v=25"></script><script src="divide.js?v=25"></script>
+<script src="leaflet.js"></script><script src="mapa.js?v=26"></script><script src="gl.js?v=26"></script><script src="divide.js?v=26"></script>
 <script>
 {
 const $=i=>document.getElementById(i),COR={1:'#2563eb',2:'#f59e0b',3:'#e11d48'};
@@ -177,9 +177,11 @@ const icon=(c,n,h)=>L.divIcon({className:n?'':'bl',iconSize:[14,14],html:`<div c
 const reta=(a,b)=>{const r=Math.PI/180,x=Math.sin((b.lat-a.lat)*r/2)**2+Math.cos(a.lat*r)*Math.cos(b.lat*r)*Math.sin((b.lon-a.lon)*r/2)**2;return 12742*Math.asin(Math.sqrt(x))};
 const VEL=59;
 function malha(e){const n=e.n,P=[];for(let i=0;i<n.length;i+=2)P.push([n[i]/1e5,n[i+1]/1e5]);
- return{P,E:e.e.map(([a,b,k,t,z])=>{const l=[P[a]];let y=n[2*a],x=n[2*a+1];for(let i=0;i<z.length;i+=2){y+=z[i];x+=z[i+1];l.push([y/1e5,x/1e5])}l.push(P[b]);return{a,b,k:k/100,p:t>>2,c:t&3,l}})}}
+ const d=new Map;for(let i=0;i<(e.d||[]).length;i+=2)d.set(e.d[i],e.d[i+1]/100);
+ return{P,E:e.e.map(([a,b,k,t,z],i)=>{const d_=d.get(i)||0;const l=[P[a]];let y=n[2*a],x=n[2*a+1];for(let i=0;i<z.length;i+=2){y+=z[i];x+=z[i+1];l.push([y/1e5,x/1e5])}l.push(P[b]);return{a,b,k:k/100,p:t>>2,c:t&3,l,d:d_}})}}
 /* p: 0 asfalto, 1 calçamento, 2 sem confirmação, 3 chão. Chão nunca entra na rota; sem confirmação só na falta de outro caminho. */
-function grafo({P,E}){const A=P.map(()=>[]);E.forEach((e,i)=>{if(e.p===3)return;const w=e.k*(e.p===2?20:e.p===1?8:1);A[e.a].push([e.b,w,i]);A[e.b].push([e.a,w,i])});
+/* d: trechos que o caminhão evita (áreas do Censo 2022 do IBGE). Pesa só na escolha do caminho, não nos km. */
+function grafo({P,E}){const A=P.map(()=>[]);E.forEach((e,i)=>{if(e.p===3)return;const w=e.k*(e.p===2?20:e.p===1?8:1)+e.d;A[e.a].push([e.b,w,i]);A[e.b].push([e.a,w,i])});
  const memo={},lm={},pts=P.map(([lat,lon])=>({lat,lon}));
  const djk=o=>{const D=new Float64Array(P.length).fill(1e9),V=new Int32Array(P.length).fill(-1),H=[];
   const push=(d,u)=>{let i=H.length;H.push([d,u]);while(i){const p=i-1>>1;if(H[p][0]<=H[i][0])break;[H[p],H[i]]=[H[i],H[p]];i=p}},pop=()=>{const t=H[0],l=H.pop();if(H.length){H[0]=l;let i=0;for(;;){let c=2*i+1;if(c>=H.length)break;if(c+1<H.length&&H[c+1][0]<H[c][0])c++;if(H[i][0]<=H[c][0])break;[H[c],H[i]]=[H[i],H[c]];i=c}}return t};
@@ -226,7 +228,7 @@ const row=(s,a,n,x='',o='')=>`<button class="row" data-${a}="${esc(s.id)}" style
 /* nome das vias: código da rodovia em placa, nome da rua ao aproximar */
 const plc=new Map;let PL=[],RU=null;
 const lePlacas=(j,n)=>j.flatMap((o,i)=>{const v=[];for(let k=1;k<o.length;k+=n)v.push({k:n+'_'+i+'_'+k,t:o[0],lat:o[k]/1e5,lon:o[k+1]/1e5,a:n===4?o[k+2]:null,z:o[k+n-1]});return v}).sort((a,b)=>a.z-b.z);
-const baixa=f=>fetch(f+'.json?v=25').then(r=>r.json());
+const baixa=f=>fetch(f+'.json?v=26').then(r=>r.json());
 const placas=cx=>{const z=map.getZoom(),t=map.getSize(),fica=new Set,b=map.getBounds().pad(.03),S=b.getSouth(),N=b.getNorth(),W=b.getWest(),E=b.getEast();
  if(z>=13.6&&!RU){RU=[];baixa('ruas').then(j=>{RU=lePlacas(j,4);rotulos()}).catch(()=>{RU=null})}
  const oc=cx.map(c=>[c.x-c.w,c.y+8,c.x+c.w,c.y+25]);for(const s of vis){const q=map.latLngToContainerPoint([s.lat,s.lon]);oc.push([q.x-15,q.y-17,q.x+15,q.y+15])}if(ordem||vgs()){const q=map.latLngToContainerPoint([DEP.lat,DEP.lon]);oc.push([q.x-15,q.y-17,q.x+15,q.y+15])}
@@ -243,7 +245,7 @@ map.on('zoomstart',()=>{if(pronto)viaja=true});map.on('move',()=>{if(pronto&&bas
 map.on('moveend',()=>{viaja=false;if(!base.length)return;rotulos();for(const g of[ml,lb,fk])g.eachLayer(m=>m.update&&m.update())});
 /* mapa de fundo: blocos desenhados pelo mapa.js em segundo plano */
 let wk=null,nb=0;const esp={};
-const motor=new Promise(ok=>{try{const w=new Worker('mapa.js?v=25'),t=setTimeout(()=>ok(null),1500);w.onerror=()=>{clearTimeout(t);ok(null)};w.onmessage=({data:d})=>{if('ok' in d){clearTimeout(t);return ok(d.ok?w:null)}const f=esp[d.id];delete esp[d.id];f?f(d.b):d.b.close()};w.postMessage({teste:1})}catch{ok(null)}});
+const motor=new Promise(ok=>{try{const w=new Worker('mapa.js?v=26'),t=setTimeout(()=>ok(null),1500);w.onerror=()=>{clearTimeout(t);ok(null)};w.onmessage=({data:d})=>{if('ok' in d){clearTimeout(t);return ok(d.ok?w:null)}const f=esp[d.id];delete esp[d.id];f?f(d.b):d.b.close()};w.postMessage({teste:1})}catch{ok(null)}});
 const poe=(nome,S)=>{if(gl)gl.linhas(nome,S);else if(wk)wk.postMessage({nome,S},S?[S.p.buffer,S.s.buffer,S.b.buffer,S.t.buffer]:[]);else Mapa.guarda(nome,S)};
 /* o mapa é uma imagem só, um pouco maior que a tela, redesenhada sem parar enquanto ele se mexe.
    Entre um desenho e outro a imagem é esticada, então o movimento nunca espera. */
@@ -278,7 +280,7 @@ async function fundo(){const z=6.5,a=map.project([-26.95,-57.8],z).floor(),b=map
 /* todas as vias: arquivos carregados só perto; ficam guardados os 10 últimos */
 const TL=new Map;
 async function vias(){if((!asf&&mode!=='nova')||map.getZoom()<(innerWidth<=760?9:10.5))return;const b=map.getBounds().pad(.15),v=new Set;for(let y=Math.floor((b.getSouth()-.1)*2);y<=Math.floor(b.getNorth()*2);y++)for(let x=Math.floor((b.getWest()-.1)*2);x<=Math.floor(b.getEast()*2);x++){const k=VI.c[-y+'_'+-x];if(k)v.add(k)}
- for(const k of v){if(TL.has(k)){TL.delete(k);TL.set(k,1);continue}TL.set(k,1);(wk?new Promise((ok,no)=>{const id=++nb;esp[id]=b=>b?ok(b):no();wk.postMessage({id,via:k})}):fetch('v/'+k+'.json?v=25').then(r=>r.json()).then(Mapa.via)).then(S=>{if(!TL.has(k))return;poe('v'+k,S);clearTimeout(vias.t);vias.t=setTimeout(()=>(asf||mode==='nova')&&vista.suja(),120)}).catch(()=>{TL.delete(k);msg('Não consegui carregar as vias daqui. Mexa no mapa para tentar de novo.')})}
+ for(const k of v){if(TL.has(k)){TL.delete(k);TL.set(k,1);continue}TL.set(k,1);(wk?new Promise((ok,no)=>{const id=++nb;esp[id]=b=>b?ok(b):no();wk.postMessage({id,via:k})}):fetch('v/'+k+'.json?v=26').then(r=>r.json()).then(Mapa.via)).then(S=>{if(!TL.has(k))return;poe('v'+k,S);clearTimeout(vias.t);vias.t=setTimeout(()=>(asf||mode==='nova')&&vista.suja(),120)}).catch(()=>{TL.delete(k);msg('Não consegui carregar as vias daqui. Mexa no mapa para tentar de novo.')})}
  for(const k of TL.keys()){if(TL.size<=10)break;if(!v.has(k)){TL.delete(k);poe('v'+k,null)}}}
 map.on('moveend',vias);
 let pint=null;const CA=[['Asfalto até a cidade','#e3f3e8','#15803d'],['Asfalto sem confirmação','#fdeec4','#a16207'],['Ainda sem asfalto completo','#f9cdbd','#c2410c']];
@@ -455,7 +457,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
 $('q').oninput=e=>{const v=nf(e.target.value.trim());$('res').innerHTML=v?all().filter(s=>nf([s.nome,s.cidade,s.bairro,s.end,s.cod].join(' ')).includes(v)).slice(0,30).map(s=>row(s,'see',s.rota)).join('')||'<p class="mut" style="padding:0 14px">Nenhuma loja encontrada.</p>':''};
 map.on('click',e=>{if(mode!=='nova'||!$('n5'))return;$('n5').value=e.latlng.lat.toFixed(6)+', '+e.latlng.lng.toFixed(6);const c=onde(e.latlng);if(c&&!$('n2').value)$('n2').value=c;$('n5').oninput()});
 let onde=()=>'';
-Promise.all(['municipios.json','lojas.json','estradas.json','asfalto.json','vias.json','rodovias.json','lados.json'].map(f=>fetch(f+'?v=25').then(r=>r.json()))).then(async([m,l,e,a,w,rd,ld])=>{
+Promise.all(['municipios.json','lojas.json','estradas.json','asfalto.json','vias.json','rodovias.json','lados.json'].map(f=>fetch(f+'?v=26').then(r=>r.json()))).then(async([m,l,e,a,w,rd,ld])=>{
  /* cada divisa vem uma vez só no arquivo; as cidades são montadas a partir delas */
  const ar=m.a.map(z=>{let y=0,v=0;const o=[];for(let i=0;i<z.length;i+=2)o.push([(y+=z[i])/1e4,(v+=z[i+1])/1e4]);return o}),anel=q=>{const o=[];for(const i of q){const t=i<0?ar[~i].slice().reverse():ar[i];for(let k=o.length?1:0;k<t.length;k++)o.push(t[k])}return o},terra=m.u.map(anel);m=m.m.map(([n,q])=>[n,q.map(anel)]);
  const g=malha(e),mu=[];MN={};AS=a;VI=w;
