@@ -81,7 +81,7 @@
       const o = new OffscreenCanvas(Math.round(m.w * m.r), Math.round(m.h * m.r)); bloco(o.getContext('2d'), m); const b = o.transferToImageBitmap(); g.postMessage({ id: m.id, b }, [b]); setTimeout(roda); };
     g.onmessage = ({ data: m }) => {
       if (m.teste) { try { new OffscreenCanvas(1, 1).getContext('2d').fillRect(0, 0, 1, 1); g.postMessage({ ok: 1 }); } catch { g.postMessage({ ok: 0 }); } }
-      else if (m.via) fetch('v/' + m.via + '.json?v=15').then(r => r.json()).then(j => { const S = via(j); g.postMessage({ id: m.id, b: S }, [S.p.buffer, S.s.buffer, S.b.buffer, S.t.buffer]); }).catch(() => g.postMessage({ id: m.id, b: null }));
+      else if (m.via) fetch('v/' + m.via + '.json?v=16').then(r => r.json()).then(j => { const S = via(j); g.postMessage({ id: m.id, b: S }, [S.p.buffer, S.s.buffer, S.b.buffer, S.t.buffer]); }).catch(() => g.postMessage({ id: m.id, b: null }));
       else if (m.nome) guarda(m.nome, m.S);
       else if (m.cancela) { const i = fila.findIndex(f => f.id === m.cancela); if (i >= 0) fila.splice(i, 1); }
       else { fila.push(m); if (!ativo) { ativo = true; setTimeout(roda); } }
